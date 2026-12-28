@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path'
 import { env, pipeline } from '@huggingface/transformers'
 
 export const MODEL = 'Xenova/all-MiniLM-L6-v2'
-const DIR = join(import.meta.dirname, '../public/models')
+const DIR = join(import.meta.dirname, '../public/models/v1')
 const FILES = ['config.json', 'tokenizer.json', 'tokenizer_config.json', 'onnx/model_quantized.onnx']
 const WEIGHTS_SHA256 = 'afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1'
 
