@@ -16,7 +16,8 @@ const oddAt = (n: NodeId) => UNSEEN_IDS.filter((f) => UNSEEN[f].nodes.includes(n
 export function lampsFrom(steps: { action: Step['action']; outcome: number }[]) {
   const out: Partial<Record<NodeId, Lamp>> = {}
   for (const { action: { tool, node }, outcome } of steps) {
-    if (tool === 'trace') continue
+    // Neither of these says whether the service itself is healthy.
+    if (tool === 'trace' || tool === 'changes') continue
     const v = decode(tool, outcome)
     const bad = tool === 'signals' ? v[0] + v[1] > 0 : tool === 'resources' ? v.some(Boolean) : tool === 'logs' ? outcome !== 13 : false
     if (bad) out[node] = 'trouble'; else out[node] ??= 'fine'
