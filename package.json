@@ -1,0 +1,32 @@
+{
+  "name": "nightshift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/overpass": "6.0.1",
+    "@fontsource/overpass-mono": "6.0.1",
+    "@huggingface/transformers": "4.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "setup": "node scripts/prepare.ts && node scripts/copy-runtime.ts",
+    "dev": "vite",
+    "build": "npm run setup && tsc && vitest run && vite build && rm -f dist/assets/*.wasm",
+    "test": "vitest run",
+    "tune": "node scripts/tune.ts"
+  }
+}
